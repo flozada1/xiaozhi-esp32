@@ -16,12 +16,13 @@
 #include <esp_timer.h>
 #include "esp_io_expander_tca9554.h"
 #include "lcd_display.h"
+#include "lumi_display.h"
 #include <iot_button.h>
 
 #define TAG "waveshare_lcd_1_46"
 
 // 在waveshare_lcd_1_46类之前添加新的显示类
-class CustomLcdDisplay : public SpiLcdDisplay {
+class CustomLcdDisplay : public LumiDisplay {  // Lumi face instead of the stock UI
 public:
     static void rounder_event_cb(lv_event_t * e) {
         lv_area_t * area = (lv_area_t *)lv_event_get_param(e);
@@ -41,7 +42,7 @@ public:
                     bool mirror_x,
                     bool mirror_y,
                     bool swap_xy) 
-        : SpiLcdDisplay(io_handle, panel_handle,
+        : LumiDisplay(io_handle, panel_handle,
                     width, height, offset_x, offset_y, mirror_x, mirror_y, swap_xy) {
         // Note: UI customization should be done in SetupUI(), not in constructor
         // to ensure lvgl objects are created before accessing them
@@ -49,7 +50,7 @@ public:
 
     virtual void SetupUI() override {
         // Call parent SetupUI() first to create all lvgl objects
-        SpiLcdDisplay::SetupUI();
+        LumiDisplay::SetupUI();
 
         DisplayLockGuard lock(this);
         lv_display_add_event_cb(display_, rounder_event_cb, LV_EVENT_INVALIDATE_AREA, NULL);

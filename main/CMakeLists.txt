@@ -1009,6 +1009,15 @@ file(GLOB BOARD_SOURCES
 )
 list(APPEND SOURCES ${BOARD_SOURCES})
 
+# Lumi: animated robot face (see main/lumi). Only on the board it was designed for.
+if(BOARD_DIR STREQUAL "waveshare/esp32-s3-touch-lcd-1.46")
+    file(GLOB LUMI_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/lumi/*.cc)
+    list(APPEND SOURCES ${LUMI_SOURCES})
+    list(APPEND INCLUDE_DIRS "lumi")
+    set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/lumi/face_engine.cc
+        PROPERTIES COMPILE_OPTIONS "-O2")
+endif()
+
 # Select one audio engine for each chip family
 if(CONFIG_IDF_TARGET_ESP32S3 OR CONFIG_IDF_TARGET_ESP32P4 OR CONFIG_IDF_TARGET_ESP32S31)
     list(APPEND SOURCES "audio/engines/afe_audio_engine.cc")

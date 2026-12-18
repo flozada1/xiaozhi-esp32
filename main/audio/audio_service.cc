@@ -23,6 +23,9 @@
 #include "engines/lite_audio_engine.h"
 #endif
 
+
+// Optional listener (Lumi face) that watches speaker loudness; absent on other boards.
+extern "C" void lumi_report_speaker_pcm(const int16_t* pcm, size_t samples) __attribute__((weak));
 #define TAG "AudioService"
 
 AudioService::AudioService() { event_group_ = xEventGroupCreate(); }
@@ -348,6 +351,7 @@ void AudioService::AudioOutputTask() {
             callbacks_.on_playback_progress(task.playback_id, task.media_position_ms);
         }
 
+        if (lumi_report_speaker_pcm) lumi_report_speaker_pcm(task.pcm.data(), task.pcm.size());
         codec_->OutputData(task.pcm);
 
         /* Update the last output time */
