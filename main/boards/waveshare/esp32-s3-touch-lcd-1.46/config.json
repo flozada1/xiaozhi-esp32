@@ -5,7 +5,9 @@
     "builds": [
         {
             "name": "esp32-s3-touch-lcd-1.46",
-            "sdkconfig_append": []
+            "sdkconfig_append": [
+                "CONFIG_OTA_URL=\"http://10.0.0.202:8003/xiaozhi/ota/\""
+            ]
         }
     ]
 }
